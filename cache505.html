@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" manifest="wobkot.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 HEN Webkit by Bolem Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="quiet">
+
+  <div id="Header">
+    <img src="logo.png" alt="Bolem Game Logo" class="brand-logo">
+    <div class="badge"><span class="dot"></span> PS4 7.00 - 14.02 </div>
+    <h1 class="title">PS4 HEN Webkit by Bolem Game</h1>
+    <p class="subtitle"></p>
+  </div>
+
+  <div id="main-content">
+    <div id="msgs">Memulai Instalasi Cache: 0%</div>
+    <div style="width:70%;max-width:640px;height:22px;margin:18px auto 0;border:2px solid #e11d48;border-radius:12px;overflow:hidden;background:#1a1a1a;"><div id="cachebar" style="width:0%;height:100%;background:#e11d48;transition:width .2s;"></div></div>
+  </div>
+
+  <footer>
+    <div class="credits">
+      TERIMA KASIH KEPADA:
+      <span class="credit-item">GamerHack93</span>
+      <span class="credit-item">sleirsgoevy</span>
+      <span class="credit-item">TheFlow</span>
+      <span class="credit-item">Flatz</span>
+      <span class="credit-item">Egycnq</span>
+      <span class="credit-item">Jordy</span>
+      <span class="credit-item">Sonic-Iso</span>
+      <span class="credit-item">Abc</span>
+      <span class="credit-item">Ufm42</span>
+      <span class="credit-item">Prb29327239</span>
+      <span class="credit-item">Feyzee61</span>
+      <span class="credit-item">AlAzif</span>
+      <span class="credit-item">ChendoChap</span>
+      <span class="credit-item">Kameleonre_</span>
+      <span class="credit-item">SiSTR0</span>
+    </div>
+    <p>Powered by <span>Bolem Game</span></p>
+  </footer>
+
+<script>
+history.replaceState(null,null,'index.html');
+var histlength=history.length;
+history.go(-histlength);
+
+var cacheCount=0, cacheTotal=37;
+function DLProgress(e){
+  var Percent;
+  if(e && e.total){ Percent=Math.round(e.loaded/e.total*100); }
+  else { cacheCount++; Percent=Math.min(99,Math.round(cacheCount/cacheTotal*100)); }
+  window.msgs.innerHTML="Menginstal Cache Offline: "+Percent+"%";
+  var bar=document.getElementById("cachebar"); if(bar) bar.style.width=Percent+"%";
+}
+function DisplayCacheProgress() {
+  window.msgs.innerHTML="Menginstal Cache Offline: 100%<br>Cache Berhasil Diinstal, Memuat GoldHEN...";
+  var bar=document.getElementById("cachebar"); if(bar) bar.style.width="100%";
+  setTimeout(function(){ window.location.replace("index.html"); },1000);
+}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){
+  window.msgs.innerHTML = "Kesalahan Saat Menginstal Cache! - Bersihkan dan Buka Kembali Browser Anda ...";
+};
+</script>
+</body>
+</html>
