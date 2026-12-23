@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Bolem Game v2 - 2026-12-23 auto-close
+# Bolem Game v3 - 2026-12-23 splash
 
 CACHE:
 505/exploit.js
@@ -39,6 +39,7 @@ src/ps4/impl.js
 src/userland.js
 src/worker.js
 style.css
+splash.webp
 
 NETWORK:
 *
